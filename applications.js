@@ -89,11 +89,9 @@ function fillMetadata(element, application, commentCount) {
     item.querySelector('.review-comment').textContent = review.comment;
     comments.append(item);
   }
-  if (comments.childElementCount) {
-    metadata.querySelector('.demo-label').textContent = 'Statistiques et avis simulés';
-  } else {
-    comments.remove();
-  }
+  if (!comments.childElementCount) comments.remove();
+
+  if (commentCount === 0) metadata.querySelector('.demo-label').remove();
 
   element.querySelector('.app-metadata').append(metadata);
 }
