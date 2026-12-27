@@ -69,9 +69,25 @@
     .stat { display: inline-flex; align-items: center; gap: 5px; }
     .icon { width: 20px; height: 20px; flex: none; }
     .stat .icon { width: 17px; height: 17px; }
-    .demo-comments strong { color: #784c13; }
+    .rating { color: #784c13; }
     .demo-label { color: #395749; font-size: .8rem; }
-    .demo-comments { margin: 4px 0 0; padding-inline-start: 20px; font-size: .875rem; }
+    .demo-comments { margin: 8px 0 0; padding: 0; list-style: none; font-size: .875rem; }
+    .demo-comments li + li { margin-top: 12px; }
+    .review { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 2px 8px; }
+    .review-avatar {
+      display: grid;
+      grid-row: span 2;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #e5ecd4;
+      color: #174b34;
+      font-weight: 700;
+    }
+    .review-header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; }
+    .review time { color: #395749; font-size: .8rem; }
+    .review .review-comment { margin: 0; }
     .empty { margin-top: 16px; }
 
     .featured {
@@ -130,19 +146,19 @@
     p { margin: 0; color: #395749; }
 
     .download {
-      display: inline-grid;
-      width: 44px;
-      height: 44px;
-      flex: none;
-      place-items: center;
-      border-radius: 50%;
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      align-self: flex-start;
+      gap: 8px;
+      margin-top: auto;
+      padding: 11px 16px;
+      border-radius: 10px;
       background: #206647;
       color: #fff;
       font-weight: 700;
       text-decoration: none;
     }
-
-    .app-header .download { margin-inline-start: auto; }
 
     .download:hover { background: #174b34; }
     .download:focus-visible { outline: 3px solid #10352b; outline-offset: 4px; }
@@ -170,7 +186,7 @@
       <p class="app-description"></p>
       <ul class="highlights" hidden></ul>
       <div class="app-metadata"></div>
-      <a class="download" title="Télécharger l’APK"><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg></a>
+      <a class="download"><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg> Télécharger l’APK</a>
     </section>
     <section id="catalogue">
       <h2 id="catalogue-heading">Applications Android</h2>
@@ -185,14 +201,15 @@
       <div class="app-header">
         <img class="app-icon" alt="" width="56" height="56" loading="lazy">
         <h2></h2>
-        <a class="download" title="Ouvrir la fiche"><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg></a>
       </div>
       <p class="app-description"></p>
       <div class="app-metadata"></div>
+      <a class="download"><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg> Télécharger l’APK</a>
     </li>
   </template>
   <template id="application-metadata">
     <div class="metadata">
+      <strong class="rating" hidden></strong>
       <span class="stat" title="Taille de l’APK">
         <svg class="icon" aria-hidden="true"><use href="#icon-file"/></svg><span class="file-size"></span>
       </span>
@@ -200,8 +217,18 @@
         <svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg><span class="downloads"></span>
       </span>
     </div>
-    <div class="demo-label">Statistiques et avis simulés</div>
+    <div class="demo-label">Statistiques et note simulées</div>
     <ul class="demo-comments"></ul>
+  </template>
+  <template id="application-comment">
+    <li class="review">
+      <span class="review-avatar" aria-hidden="true"></span>
+      <div class="review-header">
+        <strong class="review-username"></strong>
+        <time></time>
+      </div>
+      <p class="review-comment"></p>
+    </li>
   </template>
 </body>
 </html>
