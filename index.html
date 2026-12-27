@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfbf2">
+  <meta name="description" content="Découvrez les applications Android disponibles au téléchargement.">
+  <title>Varavarakely · Applications Android</title>
+  <link rel="icon" href="tsenako.webp" type="image/webp">
+  <script src="applications.js" defer></script>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      padding: clamp(20px, 5vw, 64px);
+      background: radial-gradient(ellipse at 50% 90%, #e5ecd4, transparent 65%), #fcfbf2;
+      color: #10352b;
+      font: 1rem/1.5 system-ui, sans-serif;
+    }
+
+    main { max-width: 64rem; margin-inline: auto; }
+
+    h1 {
+      margin: 0 0 24px;
+      font-size: clamp(2rem, 6vw, 3rem);
+      line-height: 1.1;
+      letter-spacing: -.04em;
+    }
+
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: clamp(10px, 3vw, 24px);
+      margin-bottom: clamp(24px, 5vw, 40px);
+    }
+
+    .site-header h1 {
+      flex: 0 0 auto;
+      margin: 0;
+      font-size: clamp(1.35rem, 5vw, 3rem);
+    }
+
+    .search {
+      flex: 1;
+      min-width: 0;
+      max-width: 30rem;
+      padding: 11px 14px;
+      border: 1px solid #b9c9b3;
+      border-radius: 12px;
+      background: #fffefa;
+      color: inherit;
+      font: inherit;
+    }
+
+    .search:focus-visible { outline: 2px solid #206647; outline-offset: 2px; }
+    .metadata {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      margin-bottom: 6px;
+      font-size: .875rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat { display: inline-flex; align-items: center; gap: 5px; }
+    .icon { width: 20px; height: 20px; flex: none; }
+    .stat .icon { width: 17px; height: 17px; }
+    .demo-comments strong { color: #784c13; }
+    .demo-label { color: #395749; font-size: .8rem; }
+    .demo-comments { margin: 4px 0 0; padding-inline-start: 20px; font-size: .875rem; }
+    .empty { margin-top: 16px; }
+
+    .featured {
+      margin-bottom: clamp(32px, 6vw, 64px);
+      padding-bottom: clamp(24px, 5vw, 48px);
+      border-bottom: 1px solid #dce4d7;
+      overflow-wrap: anywhere;
+    }
+
+    .featured .app-icon {
+      width: 76px;
+      height: 76px;
+      padding: 10px;
+    }
+
+    .featured h2 { font-size: clamp(1.75rem, 5vw, 2.5rem); }
+    .featured p { max-width: 42rem; margin: 16px 0 0; }
+    .featured .download { margin-top: 16px; }
+    #catalogue-heading { margin-bottom: 16px; }
+
+    .catalogue {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+      gap: 16px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .app {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 20px;
+      border: 1px solid #dce4d7;
+      border-radius: 18px;
+      background: #fffefa;
+      overflow-wrap: anywhere;
+    }
+
+    .app[hidden] { display: none; }
+
+    .app-header { display: flex; align-items: center; gap: 12px; }
+
+    .app-icon {
+      flex: none;
+      width: 56px;
+      height: 56px;
+      padding: 6px;
+      border-radius: 14px;
+      background: #f3eedc;
+      object-fit: contain;
+    }
+
+    h2 { margin: 0; font-size: 1.3rem; line-height: 1.2; }
+    p { margin: 0; color: #395749; }
+
+    .download {
+      display: inline-grid;
+      width: 44px;
+      height: 44px;
+      flex: none;
+      place-items: center;
+      border-radius: 50%;
+      background: #206647;
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .app-header .download { margin-inline-start: auto; }
+
+    .download:hover { background: #174b34; }
+    .download:focus-visible { outline: 3px solid #10352b; outline-offset: 4px; }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+    <symbol id="icon-download" viewBox="0 0 24 24">
+      <path d="M12 3v12m-5-5 5 5 5-5M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-file" viewBox="0 0 24 24">
+      <path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+  <main>
+    <header class="site-header">
+      <h1>Varavarakely</h1>
+      <input class="search" id="search" type="search" aria-label="Rechercher une application" placeholder="Rechercher…">
+    </header>
+    <section class="featured" id="featured" aria-labelledby="featured-name" hidden>
+      <div class="app-header">
+        <img class="app-icon" alt="" width="76" height="76">
+        <h2 id="featured-name"></h2>
+      </div>
+      <p class="app-description"></p>
+      <ul class="highlights" hidden></ul>
+      <div class="app-metadata"></div>
+      <a class="download" title="Télécharger l’APK"><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg></a>
+    </section>
+    <section id="catalogue">
+      <h2 id="catalogue-heading">Applications Android</h2>
+      <ul class="catalogue" id="applications" role="list"></ul>
+    </section>
+    <p class="empty" id="empty" role="status" hidden>Aucune application trouvée.</p>
+    <noscript><p>Activez JavaScript pour afficher le catalogue.</p></noscript>
+  </main>
+
+  <template id="application">
+    <li class="app">
+      <div class="app-header">
+        <img class="app-icon" alt="" width="56" height="56" loading="lazy">
+        <h2></h2>
+        <a class="download" title="Ouvrir la fiche"><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg></a>
+      </div>
+      <p class="app-description"></p>
+      <div class="app-metadata"></div>
+    </li>
+  </template>
+  <template id="application-metadata">
+    <div class="metadata">
+      <span class="stat" title="Taille de l’APK">
+        <svg class="icon" aria-hidden="true"><use href="#icon-file"/></svg><span class="file-size"></span>
+      </span>
+      <span class="stat" title="Téléchargements simulés">
+        <svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg><span class="downloads"></span>
+      </span>
+    </div>
+    <div class="demo-label">Statistiques et avis simulés</div>
+    <ul class="demo-comments"></ul>
+  </template>
+</body>
+</html>
