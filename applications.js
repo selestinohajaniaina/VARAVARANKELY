@@ -13,8 +13,8 @@ const applications = [
     demoRating: 5,
     demoReviews: [
       { username: 'SoaTana', date: '2026-12-21', comment: 'Je prépare mes commandes plus rapidement.' },
-      { username: 'HeryM', date: '2026-12-18', comment: 'Les quantités et les prix sont faciles à retrouver.' },
-      { username: 'MialyK', date: '2026-12-15', comment: 'Pratique pour partager une facture depuis le téléphone.' },
+      { username: 'HeryMani', date: '2026-12-18', comment: 'Les quantités et les prix sont faciles à retrouver.' },
+      { username: 'MialyKa', date: '2026-12-15', comment: 'Pratique pour partager une facture depuis le téléphone.' },
     ],
     icon: 'tsenako.webp',
     sizeMb: 10.5,
@@ -52,7 +52,7 @@ const featuredApp = applications.find(application => normalizeName(application.n
 
 const numberFormat = new Intl.NumberFormat('fr');
 const reviewDate = new Intl.DateTimeFormat('fr', { dateStyle: 'medium', timeZone: 'UTC' });
-function fillMetadata(element, application, commentCount) {
+function fillMetadata(element, application, showReviews) {
   const template = document.querySelector('#application-metadata');
   const metadata = template.content.cloneNode(true);
   const size = metadata.querySelector('.file-size');
@@ -75,12 +75,10 @@ function fillMetadata(element, application, commentCount) {
   }
 
   const comments = metadata.querySelector('.demo-comments');
-  const availableReviews = [...(application.demoReviews ?? [])];
-  while (comments.childElementCount < commentCount && availableReviews.length) {
-    const index = Math.floor(Math.random() * availableReviews.length);
-    const [review] = availableReviews.splice(index, 1);
-    const template = document.querySelector('#application-comment');
-    const item = template.content.cloneNode(true);
+  const reviews = showReviews ? (application.demoReviews ?? []) : [];
+  const commentTemplate = document.querySelector('#application-comment');
+  for (const review of reviews) {
+    const item = commentTemplate.content.cloneNode(true);
     item.querySelector('.review-avatar').textContent = Array.from(review.username)[0]?.toLocaleUpperCase('fr') ?? '';
     item.querySelector('.review-username').textContent = review.username;
     const date = item.querySelector('time');
@@ -91,12 +89,12 @@ function fillMetadata(element, application, commentCount) {
   }
   if (!comments.childElementCount) comments.remove();
 
-  if (commentCount === 0) metadata.querySelector('.demo-label').remove();
+  if (!showReviews) metadata.querySelector('.demo-label').remove();
 
   element.querySelector('.app-metadata').append(metadata);
 }
 
-function fillApplication(element, application, description = application.description, commentCount = 0) {
+function fillApplication(element, application, description = application.description, showReviews = false) {
   const icon = element.querySelector('img');
   if (application.icon) {
     icon.src = application.icon;
@@ -106,13 +104,13 @@ function fillApplication(element, application, description = application.descrip
 
   element.querySelector('h2').textContent = application.name;
   element.querySelector('.app-description').textContent = description;
-  fillMetadata(element, application, commentCount);
+  fillMetadata(element, application, showReviews);
 
 }
 
 const featured = document.querySelector('#featured');
 if (featuredApp) {
-  fillApplication(featured, featuredApp, featuredApp.details || featuredApp.description, 2);
+  fillApplication(featured, featuredApp, featuredApp.details || featuredApp.description, true);
   const download = featured.querySelector('.download');
   download.href = featuredApp.downloadUrl;
   download.setAttribute('aria-label', `Télécharger l’APK de ${featuredApp.name}`);

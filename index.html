@@ -70,7 +70,7 @@
     .icon { width: 20px; height: 20px; flex: none; }
     .stat .icon { width: 17px; height: 17px; }
     .rating { color: #784c13; }
-    .demo-label { color: #395749; font-size: .8rem; }
+    .demo-label { color: #395749; font-size: 14pt; font-weight: bolder; margin: 16px 0;  }
     .demo-comments { margin: 8px 0 0; padding: 0; list-style: none; font-size: .875rem; }
     .demo-comments li + li { margin-top: 12px; }
     .review { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 2px 8px; }
@@ -95,6 +95,7 @@
       padding-bottom: clamp(24px, 5vw, 48px);
       border-bottom: 1px solid #dce4d7;
       overflow-wrap: anywhere;
+      position: relative;
     }
 
     .featured .app-icon {
@@ -107,6 +108,15 @@
     .featured p { max-width: 42rem; margin: 16px 0 0; }
     .featured .download { margin-top: 16px; }
     #catalogue-heading { margin-bottom: 16px; }
+    
+    @media screen and (min-width: 750px) {
+      .featured .download {
+        position: absolute;
+        margin: 0;
+        right: 16px;
+        top: 16px;
+      }
+    }
 
     .catalogue {
       display: grid;
@@ -183,10 +193,10 @@
         <img class="app-icon" alt="" width="76" height="76">
         <h2 id="featured-name"></h2>
       </div>
+      <a class="download"><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg> Télécharger l’APK</a>
       <p class="app-description"></p>
       <ul class="highlights" hidden></ul>
       <div class="app-metadata"></div>
-      <a class="download"><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg> Télécharger l’APK</a>
     </section>
     <section id="catalogue">
       <h2 id="catalogue-heading">Applications Android</h2>
@@ -217,7 +227,7 @@
         <svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg><span class="downloads"></span>
       </span>
     </div>
-    <div class="demo-label">Statistiques et avis simulés</div>
+    <div class="demo-label">Commentaires :</div>
     <ul class="demo-comments"></ul>
   </template>
   <template id="application-comment">
