@@ -20,30 +20,30 @@ const applications = [
     sizeMb: 10.5,
     downloadUrl: 'https://github.com/anonymada/epi-client/releases/download/product/Tsenako.apk',
   },
-  {
-    name: 'Bus Nakay',
-    description: 'Trouver vos trajet facilement.',
-    demoRating: 4,
-    demoReviews: [
-      { username: 'Noro93', date: '2026-12-20', comment: 'J’ai trouvé rapidement le trajet que je cherchais.' },
-      { username: 'AndoR', date: '2026-12-16', comment: 'Les informations sur les trajets sont faciles à lire.' },
-    ],
-    icon: 'tsenako.webp',
-    sizeMb: null,
-    downloadUrl: 'https://github.com/anonymada/epi-client/releases/download/product/Tsenako.apk',
-  },
-  {
-    name: 'Lakorobe',
-    description: 'Voyager dans le monde entier.',
-    demoRating: 5,
-    demoReviews: [
-      { username: 'FaraV', date: '2026-12-22', comment: 'J’ai découvert de nouvelles destinations à explorer.' },
-      { username: 'TojoD', date: '2026-12-17', comment: 'La présentation des destinations est agréable.' },
-    ],
-    icon: 'tsenako.webp',
-    sizeMb: null,
-    downloadUrl: 'https://github.com/anonymada/epi-client/releases/download/product/Tsenako.apk',
-  },
+  // {
+  //   name: 'Bus Nakay',
+  //   description: 'Trouver vos trajet facilement.',
+  //   demoRating: 4,
+  //   demoReviews: [
+  //     { username: 'Noro93', date: '2026-12-20', comment: 'J’ai trouvé rapidement le trajet que je cherchais.' },
+  //     { username: 'AndoR', date: '2026-12-16', comment: 'Les informations sur les trajets sont faciles à lire.' },
+  //   ],
+  //   icon: 'tsenako.webp',
+  //   sizeMb: null,
+  //   downloadUrl: 'https://github.com/anonymada/epi-client/releases/download/product/Tsenako.apk',
+  // },
+  // {
+  //   name: 'Lakorobe',
+  //   description: 'Voyager dans le monde entier.',
+  //   demoRating: 5,
+  //   demoReviews: [
+  //     { username: 'FaraV', date: '2026-12-22', comment: 'J’ai découvert de nouvelles destinations à explorer.' },
+  //     { username: 'TojoD', date: '2026-12-17', comment: 'La présentation des destinations est agréable.' },
+  //   ],
+  //   icon: 'tsenako.webp',
+  //   sizeMb: null,
+  //   downloadUrl: 'https://github.com/anonymada/epi-client/releases/download/product/Tsenako.apk',
+  // },
 ];
 
 const normalizeName = name => name.normalize('NFD').replace(/\p{Diacritic}/gu, '').trim().toLocaleLowerCase('fr');
